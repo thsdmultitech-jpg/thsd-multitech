@@ -69,3 +69,7 @@ Sauf `GET /api/services`, `POST /api/messages` et `POST /api/subscribers`, les r
 1. Importer ce dépôt dans Vercel (build command `npm run build`, output `client/dist` détectés depuis `vercel.json`).
 2. Définir les variables d'environnement de production : `NODE_ENV=production`, `JWT_SECRET`, `ADMIN_PASSWORD`, `EMAIL_USER`, `EMAIL_PASS` (et `EMAIL_TO` si besoin).
 3. Sur Vercel sans `DATABASE_URL`, `server/models/index.js` utilise `server/store.js` (stockage en mémoire initialisé depuis `server/data.json`, non persistant entre les invocations). Pour une persistance durable, définir `DATABASE_URL` vers une base MySQL externe : Sequelize prend alors le relais automatiquement.
+
+### Déploiement automatique depuis GitHub
+
+Les variables de dépôt `VERCEL_ORG_ID` et `VERCEL_PROJECT_ID` sont déjà configurées. Pour activer `.github/workflows/deploy.yml` (déploiement à chaque push sur `main`), créer un **Project Access Token** Vercel limité au projet `thsd-multitech` (https://vercel.com/account/tokens) puis l'ajouter comme secret `VERCEL_TOKEN` dans **GitHub → Settings → Secrets and variables → Actions**.
